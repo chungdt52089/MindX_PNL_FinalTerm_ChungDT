@@ -39,6 +39,14 @@ function App() {
     setTodos((prev) => prev.filter((todo) => todo.id !== id))
   }
 
+  // Xoá tất cả task đã completed: chỉ giữ lại task còn active
+  const deleteCompleted = () => {
+    setTodos((prev) => prev.filter((todo) => todo.active))
+  }
+
+  // Còn task completed nào không? (để làm mờ nút delete all khi trống)
+  const hasCompleted = todos.some((todo) => !todo.active)
+
   return (
     <div className="mx-auto w-full max-w-[608px] pb-10">
       <Header />
@@ -55,7 +63,9 @@ function App() {
         />
       </div>
 
-      {tab === 'completed' && <DeleteAllButton onClick={() => {}} />}
+      {tab === 'completed' && (
+        <DeleteAllButton onClick={deleteCompleted} disabled={!hasCompleted} />
+      )}
     </div>
   )
 }
