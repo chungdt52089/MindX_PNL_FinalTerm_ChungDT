@@ -34,6 +34,11 @@ function App() {
     )
   }
 
+  // Xoá 1 task (chỉ dùng ở tab Completed): giữ lại các task khác id
+  const deleteTodo = (id) => {
+    setTodos((prev) => prev.filter((todo) => todo.id !== id))
+  }
+
   return (
     <div className="mx-auto w-full max-w-[608px] pb-10">
       <Header />
@@ -46,7 +51,7 @@ function App() {
           todos={visibleTodos}
           showDelete={tab === 'completed'}
           onToggle={toggleTodo}
-          onDelete={() => {}}
+          onDelete={deleteTodo}
         />
       </div>
 
