@@ -1,9 +1,16 @@
+import { useState } from 'react'
+
 const AddForm = () => {
+  // Giá trị ô nhập do React quản lý (controlled input)
+  const [title, setTitle] = useState('')
+
   return (
     <form className="mt-[19px] flex gap-[25px]">
       <input
         type="text"
         placeholder="add details"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
         className="h-14 flex-1 rounded-xl border border-[#BDBDBD] px-3 text-sm text-[#333333] outline-none placeholder:text-[#828282] focus:border-[#2F80ED]"
       />
       <button
