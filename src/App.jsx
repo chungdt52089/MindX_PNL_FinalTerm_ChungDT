@@ -1,7 +1,35 @@
+import { useState } from 'react'
+import Header from './components/Header'
+import TabBar from './components/TabBar'
+import AddForm from './components/AddForm'
+import TodoList from './components/TodoList'
+import DeleteAllButton from './components/DeleteAllButton'
+import initialTodos from './data/initialTodos'
+
 function App() {
+  // Dữ liệu task — phần 3, 4, 5 sẽ dùng thêm setTodos
+  const [todos] = useState(initialTodos)
+
+  // Phần 2 sẽ đổi thành state để bấm chuyển tab
+  const tab = 'all'
+
   return (
-    <div className="min-h-screen">
-      <h1 className="pt-8 text-center font-raleway text-4xl font-bold text-[#333333]">#todo</h1>
+    <div className="mx-auto w-full max-w-[608px] pb-10">
+      <Header />
+      <TabBar tab={tab} onChange={() => {}} />
+
+      {tab !== 'completed' && <AddForm />}
+
+      <div className={tab === 'completed' ? 'mt-5' : 'mt-8'}>
+        <TodoList
+          todos={todos}
+          showDelete={tab === 'completed'}
+          onToggle={() => {}}
+          onDelete={() => {}}
+        />
+      </div>
+
+      {tab === 'completed' && <DeleteAllButton onClick={() => {}} />}
     </div>
   )
 }
