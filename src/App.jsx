@@ -10,13 +10,13 @@ function App() {
   // Dữ liệu task — phần 3, 4, 5 sẽ dùng thêm setTodos
   const [todos] = useState(initialTodos)
 
-  // Phần 2 sẽ đổi thành state để bấm chuyển tab
-  const tab = 'all'
+  // Tab đang chọn: 'all' | 'active' | 'completed'
+  const [tab, setTab] = useState('all')
 
   return (
     <div className="mx-auto w-full max-w-[608px] pb-10">
       <Header />
-      <TabBar tab={tab} onChange={() => {}} />
+      <TabBar tab={tab} onChange={setTab} />
 
       {tab !== 'completed' && <AddForm />}
 
