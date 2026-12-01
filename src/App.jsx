@@ -13,6 +13,13 @@ function App() {
   // Tab đang chọn: 'all' | 'active' | 'completed'
   const [tab, setTab] = useState('all')
 
+  // Danh sách hiển thị được tính ra từ todos + tab (không lưu thêm state)
+  const visibleTodos = todos.filter((todo) => {
+    if (tab === 'active') return todo.active
+    if (tab === 'completed') return !todo.active
+    return true // tab 'all'
+  })
+
   return (
     <div className="mx-auto w-full max-w-[608px] pb-10">
       <Header />
@@ -22,7 +29,7 @@ function App() {
 
       <div className={tab === 'completed' ? 'mt-5' : 'mt-8'}>
         <TodoList
-          todos={todos}
+          todos={visibleTodos}
           showDelete={tab === 'completed'}
           onToggle={() => {}}
           onDelete={() => {}}
