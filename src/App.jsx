@@ -7,8 +7,8 @@ import DeleteAllButton from './components/DeleteAllButton'
 import initialTodos from './data/initialTodos'
 
 function App() {
-  // Dữ liệu task — phần 3, 4, 5 sẽ dùng thêm setTodos
-  const [todos] = useState(initialTodos)
+  // Dữ liệu task — nguồn dữ liệu duy nhất của app
+  const [todos, setTodos] = useState(initialTodos)
 
   // Tab đang chọn: 'all' | 'active' | 'completed'
   const [tab, setTab] = useState('all')
@@ -20,12 +20,18 @@ function App() {
     return true // tab 'all'
   })
 
+  // Thêm task mới, mặc định active: true (tạo mảng mới, không push vào mảng cũ)
+  const addTodo = (title) => {
+    const newTodo = { id: Date.now(), title, active: true }
+    setTodos((prev) => [...prev, newTodo])
+  }
+
   return (
     <div className="mx-auto w-full max-w-[608px] pb-10">
       <Header />
       <TabBar tab={tab} onChange={setTab} />
 
-      {tab !== 'completed' && <AddForm />}
+      {tab !== 'completed' && <AddForm onAdd={addTodo} />}
 
       <div className={tab === 'completed' ? 'mt-5' : 'mt-8'}>
         <TodoList

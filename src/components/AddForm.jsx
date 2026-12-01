@@ -1,11 +1,19 @@
 import { useState } from 'react'
 
-const AddForm = () => {
+const AddForm = ({ onAdd }) => {
   // Giá trị ô nhập do React quản lý (controlled input)
   const [title, setTitle] = useState('')
 
+  const handleSubmit = (e) => {
+    e.preventDefault() // chặn form tải lại trang
+    const value = title.trim()
+    if (!value) return // không thêm task rỗng
+    onAdd(value) // báo lên App (event up)
+    setTitle('') // xoá ô nhập sau khi thêm
+  }
+
   return (
-    <form className="mt-[19px] flex gap-[25px]">
+    <form onSubmit={handleSubmit} className="mt-[19px] flex gap-[25px]">
       <input
         type="text"
         placeholder="add details"
