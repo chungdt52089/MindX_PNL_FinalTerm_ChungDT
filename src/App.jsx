@@ -26,6 +26,14 @@ function App() {
     setTodos((prev) => [...prev, newTodo])
   }
 
+  // Tick / bỏ tick: đảo active của đúng task có id đó
+  // active: true -> false (đã xong, gạch ngang) | false -> true (bỏ gạch ngang)
+  const toggleTodo = (id) => {
+    setTodos((prev) =>
+      prev.map((todo) => (todo.id === id ? { ...todo, active: !todo.active } : todo))
+    )
+  }
+
   return (
     <div className="mx-auto w-full max-w-[608px] pb-10">
       <Header />
@@ -37,7 +45,7 @@ function App() {
         <TodoList
           todos={visibleTodos}
           showDelete={tab === 'completed'}
-          onToggle={() => {}}
+          onToggle={toggleTodo}
           onDelete={() => {}}
         />
       </div>
